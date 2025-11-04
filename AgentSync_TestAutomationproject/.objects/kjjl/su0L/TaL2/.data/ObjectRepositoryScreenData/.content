@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryScreenData ContentHash="icBJpMvd1E-AnByStCb6qg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryScreenData.Data>
+    <TargetApp x:Key="TargetApp" Area="-8, -8, 1552, 698" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJHSURBVDhPjdHdT1JxGAfw00VvVyIiKIryJmAKBtRF/0Y3tHlBlvZiaStTm7VGlrCca44s1szWEMfScg671VnZRVvOYPiW+IaJEmhIhsIOfBvo8HDCre/23D3fz/PbOQSRJmd6cVz5LvJcNUD61bao7/T7aFtJL47Q9w6Mwrrdc/LNDpR9YSj7I1ANkFDbokb6XtqUmv+ckpu3YgpLCGXWbVAgsqwfEvr+Pynu3BwseRVE6evfkJu3oOjZh1R9YQt9PyXFHT6VzLQRK37xCyc6N5EGItVvwzJ6L5midt+gxOiH9Nk6ZKYNJKCXqZDcEuqm9xIRt3pUora1mPiJF0XtPqRCASpEKrqDUnqfELSs2IQGD4SPVyFqW0MSepoG6gqaU8qFukVVoc4d4z9chqBlBf8BkdIuyit4TfM23r1FFNxfQqHODSokak2Fioz+bUmHPyQ1bey+IrfOpebWu2J5jXPIb5rHQZBQ/yPArPj8KUMzFGGUj0Ryar59FBmWxQSndsqac/M7cutmwa13YRda2IceuJF/Z2aKoRl2Z2iGwNSOgn11DLm3JsC7O2ci2Ncm19nXp8CpnUY6KPvy2IcMzdAOo3wErMov4NTYkdcwgwLdEgSGtZ8Eq8rpYV2ZQHb1JGhQkHvbdY6hGT7L1I4GKFfBf+SJl+PjJjIr7Pqsiw6wqpygQA7ujenkV86unhDnNcyM711NDt+w2kgQl74eztSO65kVdm/WBYeXVels5p9fOJb8RXsRG2ePCgyrzfGr8UmUgUN/AQTxyIc1D19BAAAAAElFTkSuQmCC" Selector="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" Url="https://rino.sandbox.agentsync.io/dashboard" Version="V2">
+      <imageRef attrName="InformativeScreenshot" originalValue="f6cf31123c43f109a57bf9a4ebca56c1.jpg" xmlns="">f6cf31123c43f109a57bf9a4ebca56c1.jpg</imageRef>
+    </TargetApp>
+  </ObjectRepositoryScreenData.Data>
+</ObjectRepositoryScreenData>

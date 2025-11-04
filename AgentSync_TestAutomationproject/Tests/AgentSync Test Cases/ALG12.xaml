@@ -1,0 +1,1063 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Activity mc:Ignorable="sap sap2010" x:Class="ALG12" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:cr="clr-namespace:Common_Utilities.Report;assembly=Common_Utilities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ra="clr-namespace:ReporterForUiPath.Activities;assembly=ReporterForUiPath.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_ReportId" Type="InArgument(x:Int32)" />
+    <x:Property Name="str_SuiteId" Type="OutArgument(x:String)" />
+    <x:Property Name="str_TestId" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ALG12_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>ReporterForUiPath.Enums</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>ReporterForUiPath.Activities</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>Common_Utilities.Report</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>ReporterForUiPath</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Jira.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>ReporterForUiPath.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>Common_Utilities</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms.Design</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ALG12" sap:VirtualizedContainerService.HintSize="831,8749" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence DisplayName="ALG12" sap:VirtualizedContainerService.HintSize="520,8726" sap2010:WorkflowViewState.IdRef="Sequence_5">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:String" Name="Producer">
+          <Variable.Default>
+            <Literal x:TypeArguments="x:String">Nicki</Literal>
+          </Variable.Default>
+        </Variable>
+        <Variable x:TypeArguments="x:Int32" Default="0" Name="shortdelay" />
+        <Variable x:TypeArguments="x:Int32" Default="0" Name="MediumDelay" />
+        <Variable x:TypeArguments="x:String" Name="URL" />
+        <Variable x:TypeArguments="x:Int32" Default="0" Name="LongDelay" />
+        <Variable x:TypeArguments="sd:DataTable" Name="dt_ExcelData" />
+        <Variable x:TypeArguments="sd:DataTable" Name="Dt_testdata" />
+        <Variable x:TypeArguments="x:String" Name="username" />
+        <Variable x:TypeArguments="ss:SecureString" Name="password" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,57" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+        <ui:CommentOut.Body>
+          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,108" sap2010:WorkflowViewState.IdRef="Sequence_15">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="Admin_credentials" CacheStrategy="None" DisplayName="Get Credential" FolderPath="AgentSync" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1">
+              <ui:GetRobotCredential.Password>
+                <OutArgument x:TypeArguments="ss:SecureString">
+                  <CSharpReference x:TypeArguments="ss:SecureString" sap2010:WorkflowViewState.IdRef="CSharpReference`1_12">password</CSharpReference>
+                </OutArgument>
+              </ui:GetRobotCredential.Password>
+              <ui:GetRobotCredential.Username>
+                <OutArgument x:TypeArguments="x:String">
+                  <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_11">username</CSharpReference>
+                </OutArgument>
+              </ui:GetRobotCredential.Username>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:GetRobotCredential>
+          </Sequence>
+        </ui:CommentOut.Body>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:CommentOut>
+      <Sequence DisplayName="Report Creation" sap:VirtualizedContainerService.HintSize="486,766" sap2010:WorkflowViewState.IdRef="Sequence_6">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If sap:VirtualizedContainerService.HintSize="452,447" sap2010:WorkflowViewState.IdRef="If_1">
+          <If.Condition>
+            <InArgument x:TypeArguments="x:Boolean">
+              <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_ReportId.Equals(0) == true</CSharpValue>
+            </InArgument>
+          </If.Condition>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If.Then>
+            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_7">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ra:CreateReport ContinueOnError="{x:Null}" DisplayName="Create Report" sap:VirtualizedContainerService.HintSize="416,158" sap2010:WorkflowViewState.IdRef="CreateReport_1" ReportName="ALG12_Change in Hierarchy and Compensation Level - Via Producer Tab">
+                <ra:CreateReport.ReportLocation>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">Path.Combine(Directory.GetCurrentDirectory(), "Reports")</CSharpValue>
+                  </InArgument>
+                </ra:CreateReport.ReportLocation>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ra:CreateReport.isCreated>
+                  <OutArgument x:TypeArguments="x:Int32">
+                    <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">in_ReportId</CSharpReference>
+                  </OutArgument>
+                </ra:CreateReport.isCreated>
+              </ra:CreateReport>
+            </Sequence>
+          </If.Then>
+          <If.Else>
+            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_8">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </Sequence>
+          </If.Else>
+        </If>
+        <ra:StartSuite ContinueOnError="{x:Null}" DisplayName="Start Suite" sap:VirtualizedContainerService.HintSize="452,118" sap2010:WorkflowViewState.IdRef="StartSuite_1" SuiteName="AmeriLife_AgentSync">
+          <ra:StartSuite.ReportId>
+            <InArgument x:TypeArguments="x:Int32">
+              <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">in_ReportId</CSharpValue>
+            </InArgument>
+          </ra:StartSuite.ReportId>
+          <ra:StartSuite.suiteId>
+            <OutArgument x:TypeArguments="x:String">
+              <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">str_SuiteId</CSharpReference>
+            </OutArgument>
+          </ra:StartSuite.suiteId>
+        </ra:StartSuite>
+        <ra:StartTest ContinueOnError="{x:Null}" TagName="{x:Null}" TestDescription="{x:Null}" DisplayName="Start Test" sap:VirtualizedContainerService.HintSize="452,109" sap2010:WorkflowViewState.IdRef="StartTest_1" Priority="Medium" TestName="ALG12">
+          <ra:StartTest.ReportId>
+            <InArgument x:TypeArguments="x:Int32">
+              <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">in_ReportId</CSharpValue>
+            </InArgument>
+          </ra:StartTest.ReportId>
+          <ra:StartTest.SuiteId>
+            <InArgument x:TypeArguments="x:String">
+              <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">str_SuiteId</CSharpValue>
+            </InArgument>
+          </ra:StartTest.SuiteId>
+          <ra:StartTest.testId>
+            <OutArgument x:TypeArguments="x:String">
+              <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">str_TestId</CSharpReference>
+            </OutArgument>
+          </ra:StartTest.testId>
+        </ra:StartTest>
+      </Sequence>
+      <Sequence DisplayName="Fetching Assets" sap:VirtualizedContainerService.HintSize="486,57" sap2010:WorkflowViewState.IdRef="Sequence_17">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="Short Delay" CacheStrategy="None" DisplayName="Get Asset" FolderPath="AgentSync" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
+          <ui:GetRobotAsset.Value>
+            <OutArgument x:TypeArguments="x:Int32">
+              <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">shortdelay</CSharpReference>
+            </OutArgument>
+          </ui:GetRobotAsset.Value>
+        </ui:GetRobotAsset>
+        <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="Medium Delay" CacheStrategy="None" DisplayName="Get Asset" FolderPath="AgentSync" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
+          <ui:GetRobotAsset.Value>
+            <OutArgument x:TypeArguments="x:Int32">
+              <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">MediumDelay</CSharpReference>
+            </OutArgument>
+          </ui:GetRobotAsset.Value>
+        </ui:GetRobotAsset>
+        <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="Long Delay" CacheStrategy="None" DisplayName="Get Asset" FolderPath="AgentSync" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="GetRobotAsset_3">
+          <ui:GetRobotAsset.Value>
+            <OutArgument x:TypeArguments="x:Int32">
+              <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">LongDelay</CSharpReference>
+            </OutArgument>
+          </ui:GetRobotAsset.Value>
+        </ui:GetRobotAsset>
+      </Sequence>
+      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,57" sap2010:WorkflowViewState.IdRef="CommentOut_4">
+        <ui:CommentOut.Body>
+          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="484,108" sap2010:WorkflowViewState.IdRef="Sequence_16">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Sequence DisplayName="Read Data" sap:VirtualizedContainerService.HintSize="450,48" sap2010:WorkflowViewState.IdRef="Sequence_11">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="513.6,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="AgentSync_TestData">
+                <ui:ReadRange.DataTable>
+                  <OutArgument x:TypeArguments="sd:DataTable">
+                    <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_8">dt_ExcelData</CSharpReference>
+                  </OutArgument>
+                </ui:ReadRange.DataTable>
+                <ui:ReadRange.WorkbookPath>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">Path.Combine(Directory.GetCurrentDirectory(), "Testdata", "TestData.xlsx")</CSharpValue>
+                  </InArgument>
+                </ui:ReadRange.WorkbookPath>
+              </ui:ReadRange>
+              <ui:FilterDataTable DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="513.6,194.4" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" SelectColumnsMode="Remove">
+                <ui:FilterDataTable.DataTable>
+                  <InArgument x:TypeArguments="sd:DataTable">
+                    <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">dt_ExcelData</CSharpValue>
+                  </InArgument>
+                </ui:FilterDataTable.DataTable>
+                <ui:FilterDataTable.Filters>
+                  <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                    <ui:FilterOperationArgument BooleanOperator="And" Operator="EQ">
+                      <ui:FilterOperationArgument.Column>
+                        <InArgument x:TypeArguments="x:String">
+                          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">"TestCase_Name"</CSharpValue>
+                        </InArgument>
+                      </ui:FilterOperationArgument.Column>
+                      <ui:FilterOperationArgument.Operand>
+                        <InArgument x:TypeArguments="x:String">
+                          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">"TC_03_Termination_of_the_Contract"</CSharpValue>
+                        </InArgument>
+                      </ui:FilterOperationArgument.Operand>
+                    </ui:FilterOperationArgument>
+                  </scg:List>
+                </ui:FilterDataTable.Filters>
+                <ui:FilterDataTable.OutputDataTable>
+                  <OutArgument x:TypeArguments="sd:DataTable">
+                    <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_9">Dt_testdata</CSharpReference>
+                  </OutArgument>
+                </ui:FilterDataTable.OutputDataTable>
+                <ui:FilterDataTable.SelectColumns>
+                  <scg:List x:TypeArguments="InArgument" Capacity="4">
+                    <x:Null />
+                  </scg:List>
+                </ui:FilterDataTable.SelectColumns>
+              </ui:FilterDataTable>
+              <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="513.6,373.6" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+                <ui:ForEachRow.Body>
+                  <ActivityAction x:TypeArguments="sd:DataRow">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="512,200.8" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478.4,140.8" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+                        <ui:MultipleAssign.AssignOperations>
+                          <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+                            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+                              <ui:AssignOperation.To>
+                                <OutArgument x:TypeArguments="x:String">
+                                  <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_10">Producer</CSharpReference>
+                                </OutArgument>
+                              </ui:AssignOperation.To>
+                              <ui:AssignOperation.Value>
+                                <InArgument x:TypeArguments="x:String">
+                                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">CurrentRow["Producer"].ToString()</CSharpValue>
+                                </InArgument>
+                              </ui:AssignOperation.Value>
+                            </ui:AssignOperation>
+                          </scg:List>
+                        </ui:MultipleAssign.AssignOperations>
+                      </ui:MultipleAssign>
+                    </Sequence>
+                  </ActivityAction>
+                </ui:ForEachRow.Body>
+                <ui:ForEachRow.DataTable>
+                  <InArgument x:TypeArguments="sd:DataTable">
+                    <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">Dt_testdata</CSharpValue>
+                  </InArgument>
+                </ui:ForEachRow.DataTable>
+              </ui:ForEachRow>
+            </Sequence>
+          </Sequence>
+        </ui:CommentOut.Body>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:CommentOut>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Login - Invoke Workflow File (Login.xaml)" sap:VirtualizedContainerService.HintSize="486,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Login using gmail.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InOutArgument x:TypeArguments="x:String" x:Key="Int_URL" />
+          <InArgument x:TypeArguments="x:String" x:Key="str_TestId" />
+          <InArgument x:TypeArguments="x:Int32" x:Key="in_ReportId" />
+          <InArgument x:TypeArguments="ss:SecureString" x:Key="int_password" />
+          <InArgument x:TypeArguments="x:String" x:Key="int_username" />
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <cr:passedStep str_ActualResult="{x:Null}" str_ExpectedResult="{x:Null}" sap:VirtualizedContainerService.HintSize="486,383" sap2010:WorkflowViewState.IdRef="passedStep_7" str_StepDescription="Logged into AgentSync application successfully " str_StepName="Step">
+        <cr:passedStep.str_in_reportId>
+          <InArgument x:TypeArguments="x:Int32">
+            <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_58">in_ReportId</CSharpValue>
+          </InArgument>
+        </cr:passedStep.str_in_reportId>
+        <cr:passedStep.str_in_testId>
+          <InArgument x:TypeArguments="x:String">
+            <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_59">str_TestId</CSharpValue>
+          </InArgument>
+        </cr:passedStep.str_in_testId>
+      </cr:passedStep>
+      <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Always" DisplayName="Chrome AgentSync Contracting(1)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,7146" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="IfNotOpen" ScopeGuid="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V2" WindowResize="Maximize">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,6905" sap2010:WorkflowViewState.IdRef="Sequence_12">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:String" Name="Status" />
+                <Variable x:TypeArguments="x:String" Name="EndDate">
+                  <Variable.Default>
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_54">DateAndTime.Now.ToString("MM/dd/yyyy")</CSharpValue>
+                  </Variable.Default>
+                </Variable>
+                <Variable x:TypeArguments="x:String" Name="startdate">
+                  <Variable.Default>
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_55">DateAndTime.Now.AddDays(-10).ToString("MM/dd/yyyy")</CSharpValue>
+                  </Variable.Default>
+                </Variable>
+                <Variable x:TypeArguments="x:String" Name="finalendate">
+                  <Variable.Default>
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_43">DateAndTime.Now.AddDays(+7).ToString("MM/dd/yyyy")</CSharpValue>
+                  </Variable.Default>
+                </Variable>
+              </Sequence.Variables>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Side_navigation_expand_button'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NClick_3" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V4">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="https://rino.sandbox.agentsync.io/dashboard?tab=review-contracts" ContentHash="iYz9CajOZkGM7jXZy5RtQQ" DesignTimeRectangle="44, 152, 50, 50" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;webctrl aria-label='Side Nav Expand' tag='BUTTON' type='button' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-label='Side Nav Expand' tag='BUTTON' type='button' class='MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-1yxmbwk' aaname='' /&gt;" Guid="a9177aef-5d1c-43a0-a5a1-1716ea5d5bd0" InformativeScreenshot="29006235045925330d5a4f9298672de7.png" Reference="8uA7gcH0E0yNRibzHq6XAQ/NejRVUQKEkCMmWQMK4V9pw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Producers_button'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NClick_4" KeyModifiers="None" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V4">
+                <uix:NClick.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayBefore>
+                <uix:NClick.MouseButton>
+                  <InArgument x:TypeArguments="uix:NMouseButton">
+                    <Literal x:TypeArguments="uix:NMouseButton" sap2010:WorkflowViewState.IdRef="Literal`1_1" />
+                  </InArgument>
+                </uix:NClick.MouseButton>
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="https://rino.sandbox.agentsync.io/dashboard?tab=review-contracts" ContentHash="dYW7zWxtxEaInXNxjPulaw" CvTextArea="45, 332, 96, 18" CvTextArgument="Producers" CvType="Text" DesignTimeRectangle="22, 315, 286, 55" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;webctrl aria-role='button' tag='DIV' innertext='Producers' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='button' tag='DIV' innertext='Producers' type='' class='MuiBox-root css-1btzc7b' aaname='' check:text='Producers' /&gt;" Guid="26e22fdf-1330-4e14-92df-db6743b30545" InformativeScreenshot="a02bd99ab7da909f6969fd4882179c43.png" Reference="8uA7gcH0E0yNRibzHq6XAQ/xTQeqwAXzk2KrzIMTpgLhQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+              <cr:passedStep str_ActualResult="{x:Null}" str_ExpectedResult="{x:Null}" sap:VirtualizedContainerService.HintSize="416,383" sap2010:WorkflowViewState.IdRef="passedStep_1" str_StepDescription="Navigated to producers Tab" str_StepName="Step">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <cr:passedStep.str_in_reportId>
+                  <InArgument x:TypeArguments="x:Int32">
+                    <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">in_ReportId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_reportId>
+                <cr:passedStep.str_in_testId>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_15">str_TestId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_testId>
+              </cr:passedStep>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT producers-search'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,251" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V4">
+                <uix:NTypeInto.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_17">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NTypeInto.DelayBefore>
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producers" CVScreenId="bac1e637-bc5b-4f0b-ac9d-ad6bd63fa9b8" ContentHash="o6PX6J4FAk6PksxfBWqLkA" DesignTimeRectangle="372, 402, 250, 50" DesignTimeScaleFactor="1.25" ElementType="InputBox" FullSelectorArgument="&lt;webctrl id='producers-search' tag='INPUT' /&gt;" Guid="2200bcdb-7f2c-4292-b135-baa4f9704d16" InformativeScreenshot="56848cfc9334c98ff50d268a59403ed9.png" Reference="-cyVI6AimEK8_KfkaihTtA/7NtM6Vng1Umxy5kQVi3wkA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.Text>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_47">Producer + "[k(Enter)]"</CSharpValue>
+                  </InArgument>
+                </uix:NTypeInto.Text>
+              </uix:NTypeInto>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Nicki'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NClick_5" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V4">
+                <uix:NClick.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_18">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayBefore>
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producers" CVScreenId="e97598d7-74fe-4298-8f15-0e1add7c5c3f" ContentHash="WNGrk6FX2kOZBYmj5pFI_A" DesignTimeRectangle="394, 520, 137, 24" DesignTimeScaleFactor="1.25" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tableRow='*' tag='A' colName='Name' /&gt;" Guid="00c09b0c-3840-41c3-94be-13afb5c42189" InformativeScreenshot="b34c86eb2181c1be1d9f4134fa9c5dcb.png" Reference="-cyVI6AimEK8_KfkaihTtA/FlBCyWFN8k22Xn09mWZUyQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+              <cr:passedStep str_ActualResult="{x:Null}" str_ExpectedResult="{x:Null}" sap:VirtualizedContainerService.HintSize="416,383" sap2010:WorkflowViewState.IdRef="passedStep_2" str_StepDescription="Searched for the Producer you have created and clicked on the Name of the Producer." str_StepName="Step">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <cr:passedStep.str_in_reportId>
+                  <InArgument x:TypeArguments="x:Int32">
+                    <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_19">in_ReportId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_reportId>
+                <cr:passedStep.str_in_testId>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_20">str_TestId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_testId>
+              </cr:passedStep>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Contracts'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NClick_6" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V4">
+                <uix:NClick.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_21">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayBefore>
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/dccfabd1-2586-438d-9855-d7d2c07a642d/profile" CVScreenId="9a0943e6-b4af-418a-8c23-999246daffa9" ContentHash="nioHUcYk-0aihGmU2NuTQQ" DesignTimeRectangle="486, 505, 145, 60" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;webctrl aaname='Contracts' tag='BUTTON' /&gt;" Guid="c3318bc0-e688-4357-83df-2bf2762c9408" InformativeScreenshot="ff0769789e783bba67854fecdb6c3948.png" Reference="-cyVI6AimEK8_KfkaihTtA/4E_Nc9isgkiCyyZaIKVZ8Q" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+              <cr:passedStep str_ActualResult="{x:Null}" str_ExpectedResult="{x:Null}" sap:VirtualizedContainerService.HintSize="416,383" sap2010:WorkflowViewState.IdRef="passedStep_3" str_StepDescription="Navigated to Contracts tab." str_StepName="Step">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <cr:passedStep.str_in_reportId>
+                  <InArgument x:TypeArguments="x:Int32">
+                    <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_22">in_ReportId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_reportId>
+                <cr:passedStep.str_in_testId>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_23">str_TestId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_testId>
+              </cr:passedStep>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'svg'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,227" sap2010:WorkflowViewState.IdRef="NClick_9" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/8b9fa81d-17de-464c-abe7-a40e4a350e4a/contracts" CVScreenId="52ed2cbb-774e-464e-8d91-57cc8beb4a92" ContentHash="tIauzbfU6k6NiWpVlOdP5A" DesignTimeRectangle="316, 528, 24, 24" ElementType="Icon" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tableRow='2' tag='svg' /&gt;" Guid="272accc3-981d-42d3-9892-348e672c9012" InformativeScreenshot="5ac1953cceea568f533fee82b6897a84.png" Reference="-cyVI6AimEK8_KfkaihTtA/2X4GqXvbKUW_aG2bJOKfGw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+                <uix:NClick.VerifyOptions>
+                  <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionOptions.Retry>
+                    <uix:VerifyExecutionOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionOptions.Timeout>
+                  </uix:VerifyExecutionOptions>
+                </uix:NClick.VerifyOptions>
+              </uix:NClick>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Actions'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V4">
+                <uix:NClick.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_26">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayBefore>
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/8b9fa81d-17de-464c-abe7-a40e4a350e4a/contracts" CVScreenId="c67ae73f-b93b-4484-abcc-2a6f7e10ef95" ContentHash="OMF7tA57g0WOMaIXki5izQ" DesignTimeRectangle="1381, 574, 92, 48" ElementType="Button" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl id='producer-contract-assignment-changes-table-actions-menu-button' tableRow='3' tag='BUTTON' /&gt;" Guid="b2340d11-f5d2-4d7b-9072-c41f5de2d780" InformativeScreenshot="f6a8947f4686cb3e0ad976662487f664.png" Reference="-cyVI6AimEK8_KfkaihTtA/gaJKsRoKf0GMwNebSfqE2A" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="c67ae73f-b93b-4484-abcc-2a6f7e10ef95" CvTextArea="1392, 591, 53, 13" CvTextArgument="Actions" CvType="Text" DesignTimeRectangle="1393, 590, 52, 16" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='producer-contract-assignment-changes-table-actions-menu-button' type='' tag='DIV' class='MuiBox-root css-1lxwves' aaname='Actions' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Actions' /&gt;" Guid="12ca4c5b-f13e-4f85-bad7-98912bad3ad9" SearchSteps="FuzzySelector, CV" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NClick.Target>
+              </uix:NClick>
+              <cr:passedStep str_ActualResult="{x:Null}" str_ExpectedResult="{x:Null}" sap:VirtualizedContainerService.HintSize="416,383" sap2010:WorkflowViewState.IdRef="passedStep_5" str_StepDescription="Clicked on Actions dropdown of the contract and clicked on View Details." str_StepName="Step">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <cr:passedStep.str_in_reportId>
+                  <InArgument x:TypeArguments="x:Int32">
+                    <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_27">in_ReportId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_reportId>
+                <cr:passedStep.str_in_testId>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_28">str_TestId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_testId>
+              </cr:passedStep>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'View details'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NClick_7" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V4">
+                <uix:NClick.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_29">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayBefore>
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/8b9fa81d-17de-464c-abe7-a40e4a350e4a/contracts" CVScreenId="a80ef17b-a108-4f1a-b016-9071ac730172" ContentHash="Wh1iWqP8PEabFGwSgzceCg" DesignTimeRectangle="1252, 473, 237, 42" ElementType="ListItem" FullSelectorArgument="&lt;webctrl tag='LI' innertext='View / Edit details' visibleinnertext='View / Edit details' /&gt;" Guid="a725a7c1-6dff-45a8-b302-981e25985ae8" InformativeScreenshot="4c85245c9e140324ca89edf900069c10.png" Reference="-cyVI6AimEK8_KfkaihTtA/UGvzK6b7FEKk2Ve1A_WOHQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'End Date'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,288" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/8b9fa81d-17de-464c-abe7-a40e4a350e4a/contracts" CVScreenId="76855b6b-e517-43d6-978e-7f0de67d3f39" ContentHash="aenegKeSSk2tGWlIHPq0Xg" DesignTimeRectangle="1130, 556, 375, 56" ElementType="InputBox" FullSelectorArgument="&lt;webctrl tag='DIV' class='MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedEnd css-zu2p6x' innertext='End Date' visibleinnertext='End Date' /&gt;" Guid="9e514a23-9ceb-4afc-b227-a9f6970fa74a" InformativeScreenshot="99eda46dbe14a0fde957ac3c3fd35548.png" Reference="-cyVI6AimEK8_KfkaihTtA/0Ry7D-ElOU-WWd8N9_Ux6g" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="76855b6b-e517-43d6-978e-7f0de67d3f39" CvElementArea="1132, 555, 374, 58" CvType="InputBox" DesignTimeRectangle="1144, 547, 51, 17" ElementType="Text" FullSelectorArgument="&lt;webctrl id=':rfj:-label' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl id=':rfj:-label' tag='LABEL' type='' class='MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeMedium MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeMedium MuiInputLabel-outlined css-1tic3yw' aaname='End Date' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='End Date' /&gt;" Guid="3caca5fd-f568-47d5-8279-e7464566d208" SearchSteps="Selector, FuzzySelector, CV" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.Text>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_35">EndDate</CSharpValue>
+                  </InArgument>
+                </uix:NTypeInto.Text>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Submit'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,227" sap2010:WorkflowViewState.IdRef="NClick_14" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V5">
+                <uix:NClick.DelayAfter>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_56">MediumDelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayAfter>
+                <uix:NClick.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_57">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayBefore>
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/dccfabd1-2586-438d-9855-d7d2c07a642d/contracts" CVScreenId="ccdbeb1e-c141-4711-8b1d-2f0b853d0ce1" ContentHash="4nvXceQsLkG27vAWLk1X6Q" DesignTimeRectangle="1709, 954, 169, 45" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;webctrl aaname='Save &amp;amp; Close' tag='BUTTON' /&gt;" Guid="98f8ce00-6816-4a56-bb46-18ace9270204" InformativeScreenshot="6575a0aeb36ad188e361edf42b67552c.png" Reference="-cyVI6AimEK8_KfkaihTtA/HRzAPgS9hU6tGATbyeq7YA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                </uix:NClick.Target>
+                <uix:NClick.VerifyOptions>
+                  <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionOptions.Retry>
+                    <uix:VerifyExecutionOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionOptions.Timeout>
+                  </uix:VerifyExecutionOptions>
+                </uix:NClick.VerifyOptions>
+              </uix:NClick>
+              <cr:passedStep str_ActualResult="{x:Null}" str_ExpectedResult="{x:Null}" sap:VirtualizedContainerService.HintSize="416,383" sap2010:WorkflowViewState.IdRef="passedStep_8" str_StepName="Step">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <cr:passedStep.str_StepDescription>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_62">"Entered the End date as "+EndDate+" and clicked on Save &amp; Close button"</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_StepDescription>
+                <cr:passedStep.str_in_reportId>
+                  <InArgument x:TypeArguments="x:Int32">
+                    <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_60">in_ReportId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_reportId>
+                <cr:passedStep.str_in_testId>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_61">str_TestId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_testId>
+              </cr:passedStep>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'svg(1)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,227" sap2010:WorkflowViewState.IdRef="NClick_10" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V5">
+                <uix:NClick.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_48">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayBefore>
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/06f36df0-e602-40b7-8a8a-5b03cbb2a4cc/contracts" CVScreenId="28b40414-719a-43b8-a0d5-d39c17091d29" ContentHash="vxxmFzIDwUyCZIxm5ukSnQ" DesignTimeRectangle="316, 424, 24, 24" ElementType="Icon" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tableRow='2' tag='svg' idx='1' /&gt;" Guid="5c2d6735-d639-40b5-992c-9f5d9441a845" InformativeScreenshot="5b45cb1b5674c9c1b43673b4b3029806.png" Reference="-cyVI6AimEK8_KfkaihTtA/SkoWS30FpEmu37_BLzhHhQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+                <uix:NClick.VerifyOptions>
+                  <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionOptions.Retry>
+                    <uix:VerifyExecutionOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionOptions.Timeout>
+                  </uix:VerifyExecutionOptions>
+                </uix:NClick.VerifyOptions>
+              </uix:NClick>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Actions'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NClick_11" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V4">
+                <uix:NClick.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_38">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayBefore>
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/06f36df0-e602-40b7-8a8a-5b03cbb2a4cc/contracts" CVScreenId="6676d37b-fc7b-4a13-b027-576a2a9bd530" ContentHash="F_x3aQso-EStYaU5m2yg2w" DesignTimeRectangle="1393, 616, 52, 16" ElementType="Button" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='producer-contracts-table-actions-menu-button' tableRow='2' tag='DIV' /&gt;" Guid="d6524727-1764-4d4f-994d-6518a3c519e6" InformativeScreenshot="537b40c01271b063c378bad14dfc3578.png" Reference="-cyVI6AimEK8_KfkaihTtA/mr1R9-s_IUykVuxiDkF59A" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="6676d37b-fc7b-4a13-b027-576a2a9bd530" CvTextArea="1392, 617, 53, 13" CvTextArgument="Actions" CvType="Text" DesignTimeRectangle="1381, 600, 92, 48" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='producer-contracts-table-actions-menu-button' type='' tag='DIV' class='MuiBox-root css-1lxwves' aaname='Actions' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Actions' /&gt;" Guid="05dac109-ce36-456b-9abb-647a15f0ef59" SearchSteps="FuzzySelector, CV" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NClick.Target>
+              </uix:NClick>
+              <cr:passedStep str_ActualResult="{x:Null}" str_ExpectedResult="{x:Null}" sap:VirtualizedContainerService.HintSize="416,383" sap2010:WorkflowViewState.IdRef="passedStep_9" str_StepDescription="Navigated to Parent Contract and clicked on Actions" str_StepName="Step">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <cr:passedStep.str_in_reportId>
+                  <InArgument x:TypeArguments="x:Int32">
+                    <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_63">in_ReportId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_reportId>
+                <cr:passedStep.str_in_testId>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_64">str_TestId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_testId>
+              </cr:passedStep>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Add Contract Change'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,227" sap2010:WorkflowViewState.IdRef="NClick_12" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V5">
+                <uix:NClick.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_49">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayBefore>
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/06f36df0-e602-40b7-8a8a-5b03cbb2a4cc/contracts" CVScreenId="7f29209f-f6b4-46b0-88e3-ad7a5827a5a7" ContentHash="xNIsJrIjQkuHClQIv2CjKg" DesignTimeRectangle="1236, 624, 237, 42" ElementType="ListItem" FullSelectorArgument="&lt;webctrl tabindex='-1' tag='LI' innertext='Add Contract Change' visibleinnertext='Add Contract Change' /&gt;" Guid="43daf189-779e-46fe-9d0b-ffae9396b45e" InformativeScreenshot="5d9c259615698cebeff893de7d2307bf.png" Reference="-cyVI6AimEK8_KfkaihTtA/-mOW2IoaAEylkVtJnmejDw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+                <uix:NClick.VerifyOptions>
+                  <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionOptions.Retry>
+                    <uix:VerifyExecutionOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionOptions.Timeout>
+                  </uix:VerifyExecutionOptions>
+                </uix:NClick.VerifyOptions>
+              </uix:NClick>
+              <cr:passedStep str_ActualResult="{x:Null}" str_ExpectedResult="{x:Null}" sap:VirtualizedContainerService.HintSize="416,383" sap2010:WorkflowViewState.IdRef="passedStep_10" str_StepDescription="Clicked on '+ Add Contract Change' option" str_StepName="Step">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <cr:passedStep.str_in_reportId>
+                  <InArgument x:TypeArguments="x:Int32">
+                    <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_66">in_ReportId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_reportId>
+                <cr:passedStep.str_in_testId>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_67">str_TestId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_testId>
+              </cr:passedStep>
+              <uix:NSelectItem DisplayName="Select Item 'Commission LevelLMOe01d…(1)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NSelectItem_3" Item="MGA" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V5">
+                <uix:NSelectItem.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_50">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NSelectItem.DelayBefore>
+                <uix:NSelectItem.Items>
+                  <scg:List x:TypeArguments="x:String" Capacity="15">
+                    <x:String>Agent 1</x:String>
+                    <x:String>Agent 2</x:String>
+                    <x:String>Agent 3</x:String>
+                    <x:String>Agent 4*</x:String>
+                    <x:String>AGT*</x:String>
+                    <x:String>GA</x:String>
+                    <x:String>GMO</x:String>
+                    <x:String>LMO</x:String>
+                    <x:String>LOA</x:String>
+                    <x:String>MGA</x:String>
+                    <x:String>MMO</x:String>
+                    <x:String>NMO</x:String>
+                    <x:String>PMO</x:String>
+                    <x:String>RMO</x:String>
+                    <x:String>SGA</x:String>
+                  </scg:List>
+                </uix:NSelectItem.Items>
+                <uix:NSelectItem.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/06f36df0-e602-40b7-8a8a-5b03cbb2a4cc/contracts" CVScreenId="4390b646-6476-4a3f-a364-c19256094035" ContentHash="HvnUhCBpkE2fgKeglcXqgw" DesignTimeRectangle="1130, 424, 375, 56" ElementType="InputBox" FullSelectorArgument="&lt;webctrl tag='DIV' class='MuiFormControl-root MuiTextField-root css-feqhe6' data-cy='select-commissionLevelId' parentclass='MuiStack-root css-1cdg1u5' /&gt;" Guid="ddd93aa8-91a6-42c3-a559-0381a43a77f5" InformativeScreenshot="66b5feac5550665630745293cd6cb740.png" Reference="-cyVI6AimEK8_KfkaihTtA/3klggx6PdEOAzsQuqDFBdg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive" />
+                </uix:NSelectItem.Target>
+              </uix:NSelectItem>
+              <uix:NSelectItem DisplayName="Select Item 'Drop down'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NSelectItem_4" Item="Approved" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V5">
+                <uix:NSelectItem.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_51">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NSelectItem.DelayBefore>
+                <uix:NSelectItem.Items>
+                  <scg:List x:TypeArguments="x:String" Capacity="33">
+                    <x:String>Approved</x:String>
+                    <x:String>Awaiting Incoming Release</x:String>
+                    <x:String>Awaiting Release</x:String>
+                    <x:String>Awaiting Outgoing Release</x:String>
+                    <x:String>Brokerage Closed Out</x:String>
+                    <x:String>Carrier Closed Out</x:String>
+                    <x:String>Closed Out</x:String>
+                    <x:String>Declined</x:String>
+                    <x:String>Duplicate</x:String>
+                    <x:String>Expired</x:String>
+                    <x:String>Information Needed from Producer</x:String>
+                    <x:String>Licensing Closed Out</x:String>
+                    <x:String>Pending with Agency</x:String>
+                    <x:String>Pending with Backgrounds</x:String>
+                    <x:String>Pending Brokerage Carrier Requirements</x:String>
+                    <x:String>Pending with Carrier</x:String>
+                    <x:String>Pending Carrier Invite Completion</x:String>
+                    <x:String>Pending Carrier Requirements</x:String>
+                    <x:String>Pending Change Approval</x:String>
+                    <x:String>Pending Changes</x:String>
+                    <x:String>Pending External System</x:String>
+                    <x:String>Pending Licensing</x:String>
+                    <x:String>Pending New Business</x:String>
+                    <x:String>Pending Producer</x:String>
+                    <x:String>Pending Submission</x:String>
+                    <x:String>Pending Training</x:String>
+                    <x:String>Pending Upline</x:String>
+                    <x:String>Released</x:String>
+                    <x:String>Submit to Carrier</x:String>
+                    <x:String>Terminated</x:String>
+                    <x:String>Transferred</x:String>
+                    <x:String>Under External Review</x:String>
+                    <x:String>Withdrawn</x:String>
+                  </scg:List>
+                </uix:NSelectItem.Items>
+                <uix:NSelectItem.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/06f36df0-e602-40b7-8a8a-5b03cbb2a4cc/contracts" CVScreenId="3febd95d-5afc-4a9e-a480-5c42cfee4069" ContentHash="zotReN74fE2Co2l-Bzajjw" DesignTimeRectangle="1130, 496, 375, 56" ElementType="DropDown" FullSelectorArgument="&lt;webctrl id='select-assignmentStatusId' tag='DIV' /&gt;" Guid="0e69dbd4-e90d-4d29-84bd-eb277a5ec54e" ImageBase64="" InformativeScreenshot="f161a8301d6a006de2bf3b2c22c64513.png" Reference="-cyVI6AimEK8_KfkaihTtA/Kd9d1eVSYU-vNtul_XlX8w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive" />
+                </uix:NSelectItem.Target>
+              </uix:NSelectItem>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Start Date'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,288" sap2010:WorkflowViewState.IdRef="NTypeInto_3" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/06f36df0-e602-40b7-8a8a-5b03cbb2a4cc/contracts" CVScreenId="51496c78-da18-49ca-b013-926b10858294" ContentHash="Ftued09jW0SDFZMLRM8OPg" DesignTimeRectangle="1130, 484, 325, 56" ElementType="Button" FullSelectorArgument="&lt;webctrl id='input-startDate' tag='INPUT' aaname='Start Date' class='MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedEnd css-1uvydh2' /&gt;" Guid="20bc9f71-62f9-467c-8cb0-78553a5c9160" InformativeScreenshot="408ce0725831b83e7bc0d9d9a1573e0a.png" Reference="-cyVI6AimEK8_KfkaihTtA/lAtpbKekhEOlYtN3_qpQhA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="51496c78-da18-49ca-b013-926b10858294" CvElementArea="1131, 483, 375, 58" CvType="InputBox" DesignTimeRectangle="1144, 475, 59, 17" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Start Date' tag='LABEL' type='' class='MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeMedium MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeMedium MuiInputLabel-outlined css-1tic3yw' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Start Date' /&gt;" Guid="5c90938a-0f53-4eec-99d1-9325e79d7de7" SearchSteps="FuzzySelector, CV" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.Text>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_40">startdate</CSharpValue>
+                  </InArgument>
+                </uix:NTypeInto.Text>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="CommentOut_5">
+                <ui:CommentOut.Body>
+                  <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,339" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'End Date'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,279" sap2010:WorkflowViewState.IdRef="NTypeInto_4" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V5">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/06f36df0-e602-40b7-8a8a-5b03cbb2a4cc/contracts" CVScreenId="0cd0e149-09bd-44c9-a7f2-5471314999c2" DesignTimeRectangle="1130, 556, 325, 56" ElementType="InputBox" FullSelectorArgument="&lt;webctrl id='input-endDate' tag='INPUT' /&gt;" Guid="50a46463-70fa-4e58-aa17-4903dc6380f5" InformativeScreenshot="5eb47b189a98ace7ee6a9d8800c6fc85.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target CVScreenId="0cd0e149-09bd-44c9-a7f2-5471314999c2" CvElementArea="1131, 555, 375, 58" CvType="InputBox" DesignTimeRectangle="1144, 547, 51, 17" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='End Date' tag='LABEL' type='' class='MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeMedium MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeMedium MuiInputLabel-outlined css-1tic3yw' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='End Date' /&gt;" Guid="d4d72000-d359-4f15-96b7-5588c35206cd" SearchSteps="FuzzySelector, CV" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.Text>
+                        <InArgument x:TypeArguments="x:String">
+                          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_44">finalendate</CSharpValue>
+                        </InArgument>
+                      </uix:NTypeInto.Text>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                  </Sequence>
+                </ui:CommentOut.Body>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:CommentOut>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Submit'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,227" sap2010:WorkflowViewState.IdRef="NClick_13" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V5">
+                <uix:NClick.DelayAfter>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_52">MediumDelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayAfter>
+                <uix:NClick.DelayBefore>
+                  <InArgument x:TypeArguments="x:Double">
+                    <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_53">shortdelay</CSharpValue>
+                  </InArgument>
+                </uix:NClick.DelayBefore>
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/06f36df0-e602-40b7-8a8a-5b03cbb2a4cc/contracts" CVScreenId="bde707d3-dec6-44c7-989e-dbe02c78bbe8" ContentHash="HCVpI5PdV0KFhxXZsJWEDg" DesignTimeRectangle="1409, 630, 96, 36" ElementType="Button" FullSelectorArgument="&lt;webctrl aaname='Submit' tag='BUTTON' innertext='Submit' parentclass='MuiStack-root css-16azj7y' /&gt;" Guid="e1e472e6-306f-4ea0-92c7-c5cd1331cf5e" InformativeScreenshot="619d18bee675eafd712b4302e7b6a51e.png" Reference="-cyVI6AimEK8_KfkaihTtA/utxpl7J98ECcA_BbW5CbWA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+                <uix:NClick.VerifyOptions>
+                  <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionOptions.Retry>
+                    <uix:VerifyExecutionOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionOptions.Timeout>
+                  </uix:VerifyExecutionOptions>
+                </uix:NClick.VerifyOptions>
+              </uix:NClick>
+              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                <ui:CommentOut.Body>
+                  <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,241" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NSelectItem DisplayName="Select Item 'Terminated'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,181" sap2010:WorkflowViewState.IdRef="NSelectItem_2" Item="Terminated" ScopeIdentifier="66087fbc-31a3-40d0-a4b0-16f3839ac6a3" Version="V4">
+                      <uix:NSelectItem.DelayBefore>
+                        <InArgument x:TypeArguments="x:Double">
+                          <CSharpValue x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="CSharpValue`1_30">shortdelay</CSharpValue>
+                        </InArgument>
+                      </uix:NSelectItem.DelayBefore>
+                      <uix:NSelectItem.Items>
+                        <scg:List x:TypeArguments="x:String" Capacity="18">
+                          <x:String>Clear</x:String>
+                          <x:String>Approved</x:String>
+                          <x:String>Awaiting Incoming Release</x:String>
+                          <x:String>Awaiting Outgoing Release</x:String>
+                          <x:String>Declined</x:String>
+                          <x:String>Expired</x:String>
+                          <x:String>Pending with Agency</x:String>
+                          <x:String>Pending with Backgrounds</x:String>
+                          <x:String>Pending with Carrier</x:String>
+                          <x:String>Pending Changes</x:String>
+                          <x:String>Pending New Business</x:String>
+                          <x:String>Pending Producer</x:String>
+                          <x:String>Pending Submission</x:String>
+                          <x:String>Pending Training</x:String>
+                          <x:String>Released</x:String>
+                          <x:String>Terminated</x:String>
+                          <x:String>Transferred</x:String>
+                          <x:String>Withdrawn</x:String>
+                        </scg:List>
+                      </uix:NSelectItem.Items>
+                      <uix:NSelectItem.Target>
+                        <uix:TargetAnchorable BrowserURL="rino.sandbox.agentsync.io/producer/dccfabd1-2586-438d-9855-d7d2c07a642d/contracts" CVScreenId="d70b2fe3-a835-499f-a008-de8912500203" ContentHash="rh-HZAuF3UC0bFNuWLT5gw" DesignTimeRectangle="1409, 217, 469, 70" DesignTimeScaleFactor="1.25" ElementType="Text" FullSelectorArgument="&lt;webctrl id='select-assignmentStatusId' tag='DIV' aria-role='combobox' /&gt;" Guid="ab8d3d7f-b910-4f73-b2a5-2f521f3a6ff2" ImageBase64="" InformativeScreenshot="396fc95c1341b00036e629b682156312.png" Reference="-cyVI6AimEK8_KfkaihTtA/oYDPaBB9ukaMW9dIcfWttg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NSelectItem.Target>
+                    </uix:NSelectItem>
+                  </Sequence>
+                </ui:CommentOut.Body>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:CommentOut>
+              <cr:passedStep sap:VirtualizedContainerService.HintSize="416,376" sap2010:WorkflowViewState.IdRef="passedStep_6" str_ActualResult="Commission Level is changed and details are saved successfully" str_ExpectedResult="Commission Level should be changed and details should be saved" str_StepDescription="Selected the new Commission Leve as MGA, Status as 'Approved' in the Status field, entered the Start Date and Clicked on Submit" str_StepName="Step">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <cr:passedStep.str_in_reportId>
+                  <InArgument x:TypeArguments="x:Int32">
+                    <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_32">in_ReportId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_reportId>
+                <cr:passedStep.str_in_testId>
+                  <InArgument x:TypeArguments="x:String">
+                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_33">str_TestId</CSharpValue>
+                  </InArgument>
+                </cr:passedStep.str_in_testId>
+              </cr:passedStep>
+            </Sequence>
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+          <uix:TargetApp Area="-8, -8, 1552, 698" BrowserType="Chrome" ContentHash="ZQ7RNfLrDUOGRZTVMTgWkQ" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJHSURBVDhPjdHdT1JxGAfw00VvVyIiKIryJmAKBtRF/0Y3tHlBlvZiaStTm7VGlrCca44s1szWEMfScg671VnZRVvOYPiW+IaJEmhIhsIOfBvo8HDCre/23D3fz/PbOQSRJmd6cVz5LvJcNUD61bao7/T7aFtJL47Q9w6Mwrrdc/LNDpR9YSj7I1ANkFDbokb6XtqUmv+ckpu3YgpLCGXWbVAgsqwfEvr+Pynu3BwseRVE6evfkJu3oOjZh1R9YQt9PyXFHT6VzLQRK37xCyc6N5EGItVvwzJ6L5midt+gxOiH9Nk6ZKYNJKCXqZDcEuqm9xIRt3pUora1mPiJF0XtPqRCASpEKrqDUnqfELSs2IQGD4SPVyFqW0MSepoG6gqaU8qFukVVoc4d4z9chqBlBf8BkdIuyit4TfM23r1FFNxfQqHODSokak2Fioz+bUmHPyQ1bey+IrfOpebWu2J5jXPIb5rHQZBQ/yPArPj8KUMzFGGUj0Ryar59FBmWxQSndsqac/M7cutmwa13YRda2IceuJF/Z2aKoRl2Z2iGwNSOgn11DLm3JsC7O2ci2Ncm19nXp8CpnUY6KPvy2IcMzdAOo3wErMov4NTYkdcwgwLdEgSGtZ8Eq8rpYV2ZQHb1JGhQkHvbdY6hGT7L1I4GKFfBf+SJl+PjJjIr7Pqsiw6wqpygQA7ujenkV86unhDnNcyM711NDt+w2kgQl74eztSO65kVdm/WBYeXVels5p9fOJb8RXsRG2ePCgyrzfGr8UmUgUN/AQTxyIc1D19BAAAAAElFTkSuQmCC" InformativeScreenshot="0450781b80c76fa90f983bc028c1ba3a.jpg" Reference="-cyVI6AimEK8_KfkaihTtA/MKfCiluD7Uqe23822752IA" Selector="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" Url="https://rino.sandbox.agentsync.io/*" Version="V1" />
+        </uix:NApplicationCard.TargetApp>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </uix:NApplicationCard>
+    </Sequence>
+  </Sequence>
+</Activity>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="VI0VqbWMT0GC2Jgk5B6azA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="rino.sandbox.agentsync.io/producers" DesignTimeRectangle="1646, 115, 40, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='user-menu-button' tag='BUTTON' /&gt;" Guid="9417894b-bbc5-40a4-87b1-c046243ecf00" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="60fdec3a6434c9326f7718c43398cb9b.png" xmlns="">0fWcG45psnkWPz1PMHx93lQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

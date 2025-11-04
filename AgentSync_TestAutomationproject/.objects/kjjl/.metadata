@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Chrome AgentSync Contracting",
+  "Type": "App",
+  "Id": "kjjl5UEsWkmE69DJlrk41g",
+  "Reference": "zSwlyEffN0-HJrLeKEhEPQ/kjjl5UEsWkmE69DJlrk41g",
+  "Created": "2025-11-03T05:35:37.9529421Z",
+  "Updated": "2025-11-03T05:35:37.9529421Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=25.10.16.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.10.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

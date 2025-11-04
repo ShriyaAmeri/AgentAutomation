@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome AgentSync Contracting",
+  "Type": "Screen",
+  "Id": "fghVCl82Yk-SIncHvCK64g",
+  "Reference": "zSwlyEffN0-HJrLeKEhEPQ/fghVCl82Yk-SIncHvCK64g",
+  "ParentRef": "zSwlyEffN0-HJrLeKEhEPQ/su0LJ15UWkS24YYio36rEg",
+  "Created": "2025-11-03T05:35:38.1066236Z",
+  "Updated": "2025-11-03T05:35:38.1066236Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=25.10.16.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.10.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

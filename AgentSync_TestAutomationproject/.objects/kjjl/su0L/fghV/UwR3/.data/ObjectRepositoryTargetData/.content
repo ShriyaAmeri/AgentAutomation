@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="_TdMF4EUJk6iwQNPMoOvDA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="rino.sandbox.agentsync.io/producers" CVScreenId="5dac6016-3ccb-4a22-91a3-7dd2776e0aae" DesignTimeRectangle="806, 256, 208, 36" ElementType="ListItem" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='LI' aaname='Log out' class='MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-root MuiMenuItem-gutters css-978jey' parentclass='MuiList-root MuiList-padding MuiMenu-list css-r8u8y9' parentid='user-menu-menu' /&gt;" Guid="9191cfc1-9741-4861-b3b9-aefaa3b88699" ScopeSelectorArgument="&lt;html app='chrome.exe' title='AgentSync Contracting' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="e4cdd6b08f811ebc7a4e7f23101e2108.png" xmlns="">0Tm3HWlvkNkqUO7Jbhx6oag</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

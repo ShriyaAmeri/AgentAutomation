@@ -1,0 +1,550 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Login" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities" xmlns:ugade="clr-namespace:UiPath.GSuite.Activities.Drive.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugae="clr-namespace:UiPath.GSuite.Activities.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugage="clr-namespace:UiPath.GSuite.Activities.Gmail.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugagf="clr-namespace:UiPath.GSuite.Activities.Gmail.Filters;assembly=UiPath.GSuite.Activities" xmlns:ugagm="clr-namespace:UiPath.GSuite.Activities.Gmail.Models;assembly=UiPath.GSuite.Activities" xmlns:ugm="clr-namespace:UiPath.GSuite.Models;assembly=UiPath.GSuite" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:usaa="clr-namespace:UiPath.Shared.Activities.AttachedProperties;assembly=UiPath.GSuite.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.GSuite.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="Int_URL" Type="InOutArgument(x:String)" />
+    <x:Property Name="str_TestId" Type="InOutArgument(x:String)" />
+    <x:Property Name="in_ReportId" Type="InOutArgument(x:Int32)" />
+    <x:Property Name="int_password" Type="InArgument(ss:SecureString)" />
+    <x:Property Name="int_username" Type="InArgument(x:String)" />
+    <x:Property Name="emailList" Type="InArgument(scg:List(ugm:GmailMessage))" />
+  </x:Members>
+  <this:Login.emailList>
+    <InArgument x:TypeArguments="scg:List(ugm:GmailMessage)" />
+  </this:Login.emailList>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.Outlook.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>Common_Utilities.Report</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>ReporterForUiPath.Enums</x:String>
+      <x:String>ReporterForUiPath.Activities</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.GSuite.Models</x:String>
+      <x:String>UiPath.GSuite</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Jira.Activities</AssemblyReference>
+      <AssemblyReference>ReporterForUiPath.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>Common_Utilities</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>ReporterForUiPath</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms.Design</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Login" sap:VirtualizedContainerService.HintSize="1031,5191" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="OTP" />
+      <Variable x:TypeArguments="x:String" Default="shriyaamerilife@gmail.com" Name="username" />
+      <Variable x:TypeArguments="x:String" Name="password">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:String">Testing@123</Literal>
+        </Variable.Default>
+      </Variable>
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="610,5168" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Chrome agentsync-sandbox - Sign In" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="608,4801" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Always" ScopeGuid="d56665d4-8cf5-4270-b710-b3466c8508f4" Version="V2" WindowResize="Maximize">
+          <uix:NApplicationCard.Body>
+            <ActivityAction x:TypeArguments="x:Object">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="574,4543" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="540,177" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info">
+                  <ui:LogMessage.Message>
+                    <InArgument x:TypeArguments="x:Object">
+                      <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_20">"The agent sync site is opened"</CSharpValue>
+                    </InArgument>
+                  </ui:LogMessage.Message>
+                </ui:LogMessage>
+                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Username'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="540,251" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="d56665d4-8cf5-4270-b710-b3466c8508f4" Version="V3">
+                  <uix:NTypeInto.Target>
+                    <uix:TargetAnchorable BrowserURL="https://login.sandbox.agentsync.io/oauth2/aus7fsbfv11102UYe1d7/v1/authorize?client_id=0oa69gcyi4qQD3DN21d7&amp;response_type=code&amp;scope=openid%20offline_access%20profile%20email&amp;redirect_uri=https://id.sandbox.agentsync.io/callback&amp;code_challenge=GaYOpuUMvl7IeXM92mWWDzkctugWeN8AEGIPSQDeu7k&amp;code_challenge_method=S256&amp;state=%7B%22contractTemplateId%22%3Anull%7D" CvElementArea="1034, 512, 334, 44" CvType="InputBox" DesignTimeRectangle="1036, 515, 329, 38" DesignTimeScaleFactor="1" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='input*' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='input27' tag='INPUT' type='text' class='' aaname='Username ' /&gt;" Guid="a1060826-31de-40a3-99ca-f4f9fa93df2d" InformativeScreenshot="0080ad4e4eb0efaac088d5ce3b7763bb.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='agentsync-sandbox - Sign In' /&gt;" SearchSteps="Selector" Version="V2">
+                      <uix:TargetAnchorable.Anchors>
+                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                          <uix:Target CvTextArea="1034, 492, 70, 13" CvTextArgument="Username" CvType="Text" DesignTimeRectangle="1035, 489, 71, 19" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='Username ' check:innerText='Username' /&gt;" Guid="ceb71a57-23e3-4c2e-8f6a-fb947af724b4" SearchSteps="FuzzySelector, CV" />
+                        </scg:List>
+                      </uix:TargetAnchorable.Anchors>
+                    </uix:TargetAnchorable>
+                  </uix:NTypeInto.Target>
+                  <uix:NTypeInto.Text>
+                    <InArgument x:TypeArguments="x:String">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_42">username</CSharpValue>
+                    </InArgument>
+                  </uix:NTypeInto.Text>
+                </uix:NTypeInto>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="540,177" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info">
+                  <ui:LogMessage.Message>
+                    <InArgument x:TypeArguments="x:Object">
+                      <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_24">"Entered username as " +int_username</CSharpValue>
+                    </InArgument>
+                  </ui:LogMessage.Message>
+                </ui:LogMessage>
+                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Next'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="540,190" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="d56665d4-8cf5-4270-b710-b3466c8508f4" Version="V3">
+                  <uix:NClick.Target>
+                    <uix:TargetAnchorable BrowserURL="https://login.sandbox.agentsync.io/oauth2/aus7fsbfv11102UYe1d7/v1/authorize?client_id=0oa69gcyi4qQD3DN21d7&amp;response_type=code&amp;scope=openid%20offline_access%20profile%20email&amp;redirect_uri=https://id.sandbox.agentsync.io/callback&amp;code_challenge=GaYOpuUMvl7IeXM92mWWDzkctugWeN8AEGIPSQDeu7k&amp;code_challenge_method=S256&amp;state=%7B%22contractTemplateId%22%3Anull%7D" CvElementArea="1033, 627, 333, 53" CvTextArea="1181, 647, 40, 14" CvTextArgument="NEXT" CvType="Button" DesignTimeRectangle="1035, 629, 331, 50" DesignTimeScaleFactor="1" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' type='submit' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='INPUT' type='submit' class='button button-primary' aaname='Next' check:text='Next' /&gt;" Guid="dd796e8f-ed4c-46de-b0c6-99c2c4626182" InformativeScreenshot="3b4d0f15ba11d0aada96ec634a18d4fa.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='agentsync-sandbox - Sign In' /&gt;" SearchSteps="Selector" Version="V2" />
+                  </uix:NClick.Target>
+                </uix:NClick>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="540,177" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info">
+                  <ui:LogMessage.Message>
+                    <InArgument x:TypeArguments="x:Object">
+                      <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_25">"Clicked on next"</CSharpValue>
+                    </InArgument>
+                  </ui:LogMessage.Message>
+                </ui:LogMessage>
+                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayBefore="2" DisplayName="Type Into 'Password'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="540,251" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="d56665d4-8cf5-4270-b710-b3466c8508f4" Version="V3">
+                  <uix:NTypeInto.Target>
+                    <uix:TargetAnchorable BrowserURL="https://login.sandbox.agentsync.io/oauth2/aus7fsbfv11102UYe1d7/v1/authorize?client_id=0oa69gcyi4qQD3DN21d7&amp;response_type=code&amp;scope=openid%20offline_access%20profile%20email&amp;redirect_uri=https://id.sandbox.agentsync.io/callback&amp;code_challenge=GaYOpuUMvl7IeXM92mWWDzkctugWeN8AEGIPSQDeu7k&amp;code_challenge_method=S256&amp;state=%7B%22contractTemplateId%22%3Anull%7D" DesignTimeRectangle="1036, 436, 329, 38" DesignTimeScaleFactor="1" ElementType="InputBoxPassword" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='input*' tag='INPUT' aaname='Password ' /&gt;" FuzzySelectorArgument="&lt;webctrl id='input*' tag='INPUT' aaname='Password ' type='password' class='password-with-toggle' /&gt;" Guid="8e7148db-ceb3-4dc7-ab0b-7adec7f3e636" InformativeScreenshot="dc32d2907a6899cbdf580c32998aa183.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='agentsync-sandbox - Sign In' /&gt;" SearchSteps="Selector" Version="V2">
+                      <uix:TargetAnchorable.Anchors>
+                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                          <uix:Target CvTextArea="1034, 413, 66, 13" CvTextArgument="Password" CvType="Text" DesignTimeRectangle="1035, 410, 67, 19" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='Password ' check:innerText='Password' /&gt;" Guid="9c25aef0-1561-4d53-ba65-9fbcc7f7df2f" SearchSteps="FuzzySelector, CV" />
+                        </scg:List>
+                      </uix:TargetAnchorable.Anchors>
+                    </uix:TargetAnchorable>
+                  </uix:NTypeInto.Target>
+                  <uix:NTypeInto.Text>
+                    <InArgument x:TypeArguments="x:String">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_49">password</CSharpValue>
+                    </InArgument>
+                  </uix:NTypeInto.Text>
+                </uix:NTypeInto>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="540,177" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info">
+                  <ui:LogMessage.Message>
+                    <InArgument x:TypeArguments="x:Object">
+                      <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_26">"Entered password"</CSharpValue>
+                    </InArgument>
+                  </ui:LogMessage.Message>
+                </ui:LogMessage>
+                <uix:NClick ActivateBefore="True" ClickType="Single" DelayBefore="2" DisplayName="Click 'Verify'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="540,190" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="d56665d4-8cf5-4270-b710-b3466c8508f4" Version="V3">
+                  <uix:NClick.Target>
+                    <uix:TargetAnchorable BrowserURL="https://login.sandbox.agentsync.io/oauth2/aus7fsbfv11102UYe1d7/v1/authorize?client_id=0oa69gcyi4qQD3DN21d7&amp;response_type=code&amp;scope=openid%20offline_access%20profile%20email&amp;redirect_uri=https://id.sandbox.agentsync.io/callback&amp;code_challenge=GaYOpuUMvl7IeXM92mWWDzkctugWeN8AEGIPSQDeu7k&amp;code_challenge_method=S256&amp;state=%7B%22contractTemplateId%22%3Anull%7D" CvElementArea="1034, 502, 333, 52" CvTextArea="1174, 521, 53, 13" CvTextArgument="VERIFY" CvType="Button" DesignTimeRectangle="1035, 503, 331, 50" DesignTimeScaleFactor="1" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' type='submit' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='INPUT' type='submit' class='button button-primary' aaname='Verify' check:text='Verify' /&gt;" Guid="ccb2b4f1-3164-4dd6-81f7-dfd53179face" InformativeScreenshot="6d2630bd2177a9eda1390211034d45b9.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='agentsync-sandbox - Sign In' /&gt;" SearchSteps="Selector" Version="V2" />
+                  </uix:NClick.Target>
+                </uix:NClick>
+                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Send me an email'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="540,190" sap2010:WorkflowViewState.IdRef="NClick_3" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="d56665d4-8cf5-4270-b710-b3466c8508f4" Version="V3">
+                  <uix:NClick.Target>
+                    <uix:TargetAnchorable BrowserURL="https://login.sandbox.agentsync.io/oauth2/aus7fsbfv11102UYe1d7/v1/authorize?client_id=0oa69gcyi4qQD3DN21d7&amp;response_type=code&amp;scope=openid%20offline_access%20profile%20email&amp;redirect_uri=https://id.sandbox.agentsync.io/callback&amp;code_challenge=GaYOpuUMvl7IeXM92mWWDzkctugWeN8AEGIPSQDeu7k&amp;code_challenge_method=S256&amp;state=%7B%22contractTemplateId%22%3Anull%7D" CvElementArea="1033, 584, 335, 54" CvTextArea="1130, 604, 141, 13" CvTextArgument="SEND ME AN EMAIL" CvType="Button" DesignTimeRectangle="1035, 586, 331, 50" DesignTimeScaleFactor="1" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' aaname='Send me an email' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='INPUT' aaname='Send me an email' type='submit' class='button button-primary' check:text='Send me an email' /&gt;" Guid="dfcdcd93-293c-447a-8826-a135568c9612" InformativeScreenshot="43049618fe1da4791695a1096bfdd87d.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='agentsync-sandbox - Sign In' /&gt;" SearchSteps="Selector" Version="V2" />
+                  </uix:NClick.Target>
+                </uix:NClick>
+                <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="3" DisplayName="Click 'Enter a'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="540,190" sap2010:WorkflowViewState.IdRef="NClick_5" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="d56665d4-8cf5-4270-b710-b3466c8508f4" Version="V3">
+                  <uix:NClick.Target>
+                    <uix:TargetAnchorable BrowserURL="https://login.sandbox.agentsync.io/oauth2/aus7fsbfv11102UYe1d7/v1/authorize?client_id=0oa69gcyi4qQD3DN21d7&amp;response_type=code&amp;scope=openid%20offline_access%20profile%20email&amp;redirect_uri=https://id.sandbox.agentsync.io/callback&amp;code_challenge=GaYOpuUMvl7IeXM92mWWDzkctugWeN8AEGIPSQDeu7k&amp;code_challenge_method=S256&amp;state=%7B%22contractTemplateId%22%3Anull%7D" CvTextArea="1105, 609, 191, 13" CvTextArgument="Enter a verification code instead" CvType="Text" DesignTimeRectangle="1100, 608, 202, 17" DesignTimeScaleFactor="1" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' aaname='Enter a verification code instead' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' aaname='Enter a verification code instead' type='' class='button-link enter-auth-code-instead-link' check:text='Enter a verification code instead' /&gt;" Guid="e89fa44d-c4d3-4064-b5ee-5d0fff4040bb" InformativeScreenshot="84a084a82f0e498249ee5f8c0b416083.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='agentsync-sandbox - Sign In' /&gt;" SearchSteps="Selector" Version="V2" />
+                  </uix:NClick.Target>
+                </uix:NClick>
+                <Delay Duration="00:00:25" sap:VirtualizedContainerService.HintSize="540,123" sap2010:WorkflowViewState.IdRef="Delay_1" />
+                <uga:GSuiteApplicationScope ApiKey="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemFullPath="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" BrowserRuntimeItemFriendlyName="{x:Null}" BrowserRuntimeItemFullPath="{x:Null}" BrowserRuntimeItemId="{x:Null}" BrowserRuntimeParentItemId="{x:Null}" BucketId="{x:Null}" BucketName="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" Connector="{x:Null}" ContinueOnError="{x:Null}" CredentialID="{x:Null}" CredentialSecret="{x:Null}" Folder="{x:Null}" KeyPath="{x:Null}" ManualRuntimeItemFullPath="{x:Null}" SecureCredentialSecret="{x:Null}" ServiceAccountEmail="{x:Null}" TimeoutMS="{x:Null}" Account="shriyaamerilife@gmail.com" AuthenticationType="OAuthClientID" BucketInputMode="Browse" ConfigLocation="PropertiesPanel" DataStoreLocation="DISK" DisplayName="Connect to Gmail." HasDomainWideAccesss="False" sap:VirtualizedContainerService.HintSize="540,745" sap2010:WorkflowViewState.IdRef="GSuiteApplicationScope_2" KeyType="JSON" OAuthClient="UIPATH" Password="Producer@123" RuntimeItemInputMode="Browse" Services="Unselected" UseConnectionService="False" User="7096B81C" UserEmail="shriyaamerilife@gmail.com">
+                  <uga:GSuiteApplicationScope.AuthenticationScopes>
+                    <scg:List x:TypeArguments="InArgument(x:String)" Capacity="1">
+                      <InArgument x:TypeArguments="x:String">https://mail.google.com/</InArgument>
+                    </scg:List>
+                  </uga:GSuiteApplicationScope.AuthenticationScopes>
+                  <uga:GSuiteApplicationScope.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="GSuiteScope" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="520,506" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uga:GetEmailListConnections ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" CurrentIndex="{x:Null}" FolderIdBackup="{x:Reference __ReferenceID0}" ManualEntryFolder="{x:Null}" QueryFilter="{x:Null}" AllLabels="W3siSWQiOiJDSEFUIiwiTmFtZSI6IkNIQVQiLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IlNFTlQiLCJOYW1lIjoiU0VOVCIsIlR5cGUiOiJzeXN0ZW0ifSx7IklkIjoiSU5CT1giLCJOYW1lIjoiSU5CT1giLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IklNUE9SVEFOVCIsIk5hbWUiOiJJTVBPUlRBTlQiLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IlRSQVNIIiwiTmFtZSI6IlRSQVNIIiwiVHlwZSI6InN5c3RlbSJ9LHsiSWQiOiJEUkFGVCIsIk5hbWUiOiJEUkFGVCIsIlR5cGUiOiJzeXN0ZW0ifSx7IklkIjoiU1BBTSIsIk5hbWUiOiJTUEFNIiwiVHlwZSI6InN5c3RlbSJ9LHsiSWQiOiJDQVRFR09SWV9GT1JVTVMiLCJOYW1lIjoiQ0FURUdPUllfRk9SVU1TIiwiVHlwZSI6InN5c3RlbSJ9LHsiSWQiOiJDQVRFR09SWV9VUERBVEVTIiwiTmFtZSI6IkNBVEVHT1JZX1VQREFURVMiLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IkNBVEVHT1JZX1BFUlNPTkFMIiwiTmFtZSI6IkNBVEVHT1JZX1BFUlNPTkFMIiwiVHlwZSI6InN5c3RlbSJ9LHsiSWQiOiJDQVRFR09SWV9QUk9NT1RJT05TIiwiTmFtZSI6IkNBVEVHT1JZX1BST01PVElPTlMiLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IkNBVEVHT1JZX1NPQ0lBTCIsIk5hbWUiOiJDQVRFR09SWV9TT0NJQUwiLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IlNUQVJSRUQiLCJOYW1lIjoiU1RBUlJFRCIsIlR5cGUiOiJzeXN0ZW0ifSx7IklkIjoiVU5SRUFEIiwiTmFtZSI6IlVOUkVBRCIsIlR5cGUiOiJzeXN0ZW0ifV0=" AuthScopesInvalid="False" BrowserFolder="Inbox" BrowserFolderLabelId="INBOX" DisplayName="Get a list of emails from the Gmail inbox." FilterSelectionMode="ConditionBuilder" FolderInputSelectionMode="Browse" sap:VirtualizedContainerService.HintSize="486,175" sap2010:WorkflowViewState.IdRef="GetEmailListConnections_1" ImportantOnly="False" IncludeSubfolders="False" MarkAsRead="True" MaxResults="1" StarredOnly="False" UnreadOnly="False" UseConnectionService="False" WithAttachmentsOnly="False">
+                          <usaa:AutopilotCustomInit.CustomInit>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:String x:Key="_BrowserFolder">Inbox</x:String>
+                            </scg:Dictionary>
+                          </usaa:AutopilotCustomInit.CustomInit>
+                          <uga:GetEmailListConnections.EmailList>
+                            <OutArgument x:TypeArguments="scg:List(ugm:GmailMessage)">
+                              <CSharpReference x:TypeArguments="scg:List(ugm:GmailMessage)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_10">emailList</CSharpReference>
+                            </OutArgument>
+                          </uga:GetEmailListConnections.EmailList>
+                          <uga:GetEmailListConnections.Filter>
+                            <ugagf:MailFilterCollection LogicalOperator="And">
+                              <ugagf:MailFilterCollection.Filters>
+                                <ugagf:MailFilterElement DateEqualsFilter="{x:Null}" Values="{x:Null}" CollectionFilterOperator="In" Criteria="Subject" DateOperator="NewerThan" StringOperator="Contains" Value="One-time verification code" />
+                              </ugagf:MailFilterCollection.Filters>
+                            </ugagf:MailFilterCollection>
+                          </uga:GetEmailListConnections.Filter>
+                          <uga:GetEmailListConnections.FilterSelectionBackup>
+                            <usau:BackupSlot x:TypeArguments="ugae:FilterMode" StoredValue="ConditionBuilder">
+                              <usau:BackupSlot.BackupValues>
+                                <scg:Dictionary x:TypeArguments="ugae:FilterMode, scg:List(x:Object)" />
+                              </usau:BackupSlot.BackupValues>
+                            </usau:BackupSlot>
+                          </uga:GetEmailListConnections.FilterSelectionBackup>
+                          <uga:GetEmailListConnections.Folder>
+                            <ugagm:FolderArgument ConnectionDescriptor="{x:Null}" ManualEntryFolderName="{x:Null}" BrowserFolderId="INBOX" BrowserFolderName="Inbox" ConnectionKey="eyJPQXV0aDJBcHBEYXRhIjp7IkNsaWVudElkIjoiIiwiQ2xpZW50U2VjcmV0IjoiIn0sIlNjb3BlcyI6WyJodHRwczovL21haWwuZ29vZ2xlLmNvbS8iXSwiVXNlcklkIjoiMzZGNjBDMUEiLCJFbWFpbEFkZHJlc3MiOm51bGwsIkFjY291bnQiOiJzYWNoaW5hZ25paG90cmkxMzlAZ21haWwuY29tIiwiU3RvcmFnZSI6eyJMb2NhbEZvbGRlciI6IkdTdWl0ZSIsIk9yY2hlc3RyYXRvckZvbGRlciI6IiIsIkxvY2F0aW9uIjowfX0=" InputMode="Browse">
+                              <ugagm:FolderArgument.Backup>
+                                <usau:BackupSlot x:TypeArguments="ugage:FolderInputMode" x:Name="__ReferenceID0" StoredValue="Browse">
+                                  <usau:BackupSlot.BackupValues>
+                                    <scg:Dictionary x:TypeArguments="ugage:FolderInputMode, scg:List(x:Object)" />
+                                  </usau:BackupSlot.BackupValues>
+                                </usau:BackupSlot>
+                              </ugagm:FolderArgument.Backup>
+                            </ugagm:FolderArgument>
+                          </uga:GetEmailListConnections.Folder>
+                        </uga:GetEmailListConnections>
+                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,271" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                          <ui:CommentOut.Body>
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,169" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,109" sap2010:WorkflowViewState.IdRef="MessageBox_1">
+                                <ui:MessageBox.Text>
+                                  <InArgument x:TypeArguments="x:Object">
+                                    <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_46">emailList != null &amp;&amp; emailList.Any() ? (object)string.Join(", ", emailList.Select(e =&gt; e.Body)) : (object)string.Empty</CSharpValue>
+                                  </InArgument>
+                                </ui:MessageBox.Text>
+                              </ui:MessageBox>
+                            </Sequence>
+                          </ui:CommentOut.Body>
+                        </ui:CommentOut>
+                      </Sequence>
+                    </ActivityAction>
+                  </uga:GSuiteApplicationScope.Body>
+                  <uga:GSuiteApplicationScope.BucketFullPathBackup>
+                    <usau:BackupSlot x:TypeArguments="ugade:EDriveItemMode" StoredValue="Browse">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:Dictionary x:TypeArguments="ugade:EDriveItemMode, scg:List(x:Object)" />
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </uga:GSuiteApplicationScope.BucketFullPathBackup>
+                  <uga:GSuiteApplicationScope.RuntimeItemFullPathBackup>
+                    <usau:BackupSlot x:TypeArguments="ugade:EDriveItemMode" StoredValue="{x:Null}">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:Dictionary x:TypeArguments="ugade:EDriveItemMode, scg:List(x:Object)" />
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </uga:GSuiteApplicationScope.RuntimeItemFullPathBackup>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </uga:GSuiteApplicationScope>
+                <Sequence DisplayName="Recieving OTP from EMail" sap:VirtualizedContainerService.HintSize="540,1643" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="sc:IEnumerable" Name="messages" />
+                    <Variable x:TypeArguments="scg:List(snm:MailMessage)" Name="message" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ForEach x:TypeArguments="snm:MailMessage" CurrentIndex="{x:Null}" DisplayName="For Each currentMailMessage" sap:VirtualizedContainerService.HintSize="506,1556" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+                    <ui:ForEach.Body>
+                      <ActivityAction x:TypeArguments="snm:MailMessage">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="snm:MailMessage" Name="currentMailMessage" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="504,1432" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                          <Sequence.Variables>
+                            <Variable x:TypeArguments="x:String" Name="SubjectofEmail" />
+                          </Sequence.Variables>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Assign sap:VirtualizedContainerService.HintSize="470,115" sap2010:WorkflowViewState.IdRef="Assign_1">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">
+                                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">SubjectofEmail</CSharpReference>
+                              </OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">currentMailMessage.Subject</CSharpValue>
+                              </InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <If sap:VirtualizedContainerService.HintSize="470,1257" sap2010:WorkflowViewState.IdRef="If_1">
+                            <If.Condition>
+                              <InArgument x:TypeArguments="x:Boolean">
+                                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">SubjectofEmail == "One-time verification code" || SubjectofEmail.Trim().Contains("One-time verification code")</CSharpValue>
+                              </InArgument>
+                            </If.Condition>
+                            <If.Then>
+                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,899" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                                <Sequence.Variables>
+                                  <Variable x:TypeArguments="x:String" Name="OTP" />
+                                  <Variable x:TypeArguments="x:String" Name="OTPS" />
+                                </Sequence.Variables>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Assign sap:VirtualizedContainerService.HintSize="434,115" sap2010:WorkflowViewState.IdRef="Assign_2">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">
+                                      <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">OTPS</CSharpReference>
+                                    </OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">System.Text.RegularExpressions.Regex.Match(currentMailMessage.Body, @"Enter a code instead:\s*(\d{6})").Groups[1].Value</CSharpValue>
+                                    </InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign sap:VirtualizedContainerService.HintSize="434,115" sap2010:WorkflowViewState.IdRef="Assign_3">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">
+                                      <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_7">OTP</CSharpReference>
+                                    </OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">System.Text.RegularExpressions.Regex.Match(OTPS, "(\\d{6})").Value</CSharpValue>
+                                    </InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,177" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info">
+                                  <ui:LogMessage.Message>
+                                    <InArgument x:TypeArguments="x:Object">
+                                      <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_18">OTP</CSharpValue>
+                                    </InArgument>
+                                  </ui:LogMessage.Message>
+                                </ui:LogMessage>
+                                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayAfter="3" DelayBefore="3" DisplayName="Type Into 'Enter Code'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,251" sap2010:WorkflowViewState.IdRef="NTypeInto_5" ScopeIdentifier="d56665d4-8cf5-4270-b710-b3466c8508f4" Version="V3">
+                                  <uix:NTypeInto.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://login.sandbox.agentsync.io/oauth2/aus7fsbfv11102UYe1d7/v1/authorize?client_id=0oa69gcyi4qQD3DN21d7&amp;response_type=code&amp;scope=openid%20offline_access%20profile%20email&amp;redirect_uri=https://id.sandbox.agentsync.io/callback&amp;code_challenge=GaYOpuUMvl7IeXM92mWWDzkctugWeN8AEGIPSQDeu7k&amp;code_challenge_method=S256&amp;state=%7B%22contractTemplateId%22%3Anull%7D" CvElementArea="1033, 518, 333, 43" CvType="InputBox" DesignTimeRectangle="1036, 548, 329, 38" DesignTimeScaleFactor="1" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='input*' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='input103' tag='INPUT' type='text' class='' aaname='Enter Code ' /&gt;" Guid="0f8e1cf6-a8c2-4858-8984-1e9e7475bc92" InformativeScreenshot="94a449ab735fe7e339494d1047820566.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='agentsync-sandbox - Sign In' /&gt;" SearchSteps="Selector" Version="V2">
+                                      <uix:TargetAnchorable.Anchors>
+                                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                          <uix:Target CvTextArea="1034, 497, 76, 13" CvTextArgument="Enter Code" CvType="Text" DesignTimeRectangle="1035, 522, 77, 19" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='Enter Code ' check:innerText='Enter Code' /&gt;" Guid="51ebb6ca-4c7c-460e-a240-7f1c95dcaf1f" ImageBase64="" SearchSteps="FuzzySelector" />
+                                        </scg:List>
+                                      </uix:TargetAnchorable.Anchors>
+                                    </uix:TargetAnchorable>
+                                  </uix:NTypeInto.Target>
+                                  <uix:NTypeInto.Text>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_44">OTP</CSharpValue>
+                                    </InArgument>
+                                  </uix:NTypeInto.Text>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </uix:NTypeInto>
+                                <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="5" DelayBefore="3" DisplayName="Click 'Verify'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,181" sap2010:WorkflowViewState.IdRef="NClick_7" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="d56665d4-8cf5-4270-b710-b3466c8508f4" Version="V3">
+                                  <uix:NClick.Target>
+                                    <uix:TargetAnchorable BrowserURL="login.sandbox.agentsync.io/oauth2/aus7fsbfv11102UYe1d7/v1/authorize" CVScreenId="93493bbe-a907-4c11-b454-af92cab607e8" DesignTimeRectangle="1035, 587, 331, 50" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' type='submit' aaname='Verify' /&gt;" Guid="3462ce5a-766d-4b8e-b75f-82f5aef97a73" InformativeScreenshot="d79be04c477f6641b59729021cc7108a.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='agentsync*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Complete" />
+                                  </uix:NClick.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </uix:NClick>
+                              </Sequence>
+                            </If.Then>
+                            <If.Else>
+                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,228" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,168" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info">
+                                  <ui:LogMessage.Message>
+                                    <InArgument x:TypeArguments="x:Object">
+                                      <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">"email not found"</CSharpValue>
+                                    </InArgument>
+                                  </ui:LogMessage.Message>
+                                </ui:LogMessage>
+                              </Sequence>
+                            </If.Else>
+                          </If>
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:ForEach.Body>
+                    <ui:ForEach.Values>
+                      <InArgument x:TypeArguments="sc:IEnumerable">
+                        <CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_47">emailList</CSharpValue>
+                      </InArgument>
+                    </ui:ForEach.Values>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:ForEach>
+                </Sequence>
+              </Sequence>
+            </ActivityAction>
+          </uix:NApplicationCard.Body>
+          <uix:NApplicationCard.TargetApp>
+            <uix:TargetApp Area="-8, -8, 1552, 698" BrowserType="Chrome" ContentHash="2KILbiEYr0abRYifXkiNWw" IconBase64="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" InformativeScreenshot="e9910eaaa052bb728ed7fe41af1d014c.jpg" Reference="-cyVI6AimEK8_KfkaihTtA/QEis7N0ng0WN4bQhtzuzMg" Selector="&lt;html app='chrome.exe' title='agentsync-sandbox - Sign In' /&gt;" Url="https://login.sandbox.agentsync.io/oauth2/aus7fsbfv11102UYe1d7/v1/authorize?client_id=0oa69gcyi4qQD3DN21d7&amp;response_type=code&amp;scope=openid%20offline_access%20profile%20email&amp;redirect_uri=https://id.sandbox.agentsync.io/callback&amp;code_challenge=GaYOpuUMvl7IeXM92mWWDzkctugWeN8AEGIPSQDeu7k&amp;code_challenge_method=S256&amp;state=%7B%22contractTemplateId%22%3Anull%7D" />
+          </uix:NApplicationCard.TargetApp>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </uix:NApplicationCard>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="608,90" sap2010:WorkflowViewState.IdRef="Sequence_8">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="608,90" sap2010:WorkflowViewState.IdRef="Sequence_7">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>

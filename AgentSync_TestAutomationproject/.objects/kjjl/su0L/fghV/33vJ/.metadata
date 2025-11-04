@@ -1,0 +1,14 @@
+﻿{
+  "Name": "BUTTON user-menu-button",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "33vJd9NSzU6690VyJ1LQHA",
+  "Reference": "zSwlyEffN0-HJrLeKEhEPQ/33vJd9NSzU6690VyJ1LQHA",
+  "ParentRef": "zSwlyEffN0-HJrLeKEhEPQ/fghVCl82Yk-SIncHvCK64g",
+  "Created": "2025-11-03T05:35:38.5587558Z",
+  "Updated": "2025-11-03T05:35:38.5587558Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=25.10.16.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.10.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
